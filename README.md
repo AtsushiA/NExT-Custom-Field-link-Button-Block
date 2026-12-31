@@ -9,7 +9,7 @@
 | Contributors | NExT-Season |
 | Tags | block, button, custom field, link, meta |
 | Tested up to | 6.8 |
-| Stable tag | 0.4.0 |
+| Stable tag | 0.4.1 |
 | License | GPLv2 or later |
 
 ## Description
@@ -143,6 +143,11 @@ NExT-Custom-Field-link-button-Block/
 詳細な仕様・設計判断は [SPEC.md](SPEC.md) を参照してください。
 
 ## Changelog
+
+### 0.4.1
+
+- セキュリティ修正: パスワード保護された投稿や閲覧権限のない投稿のカスタムフィールド値を出力しないように変更（クエリーループ経由での値の漏えいを防止）
+- 開発依存パッケージ（PHPCS 関連・npm）を既知の脆弱性の修正版に更新
 
 ### 0.4.0
 

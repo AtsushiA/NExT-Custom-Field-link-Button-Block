@@ -3,7 +3,7 @@
 Contributors:      NExT-Season
 Tags:               block, button, custom field, link, meta
 Tested up to:       6.8
-Stable tag:         0.4.0
+Stable tag:         0.4.1
 License:            GPLv2 or later
 License URI:        https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,10 @@ License URI:        https://www.gnu.org/licenses/gpl-2.0.html
 標準のボタンブロックと同様に、設定パネルから幅・スタイル（塗りつぶし/輪郭）・色・タイポグラフィ・余白・枠線・影を変更できます。何もカスタマイズしない場合は、有効化されているテーマのボタンブロックのスタイルがそのまま適用されます。
 
 == Changelog ==
+
+= 0.4.1 =
+* セキュリティ修正: パスワード保護された投稿や閲覧権限のない投稿のカスタムフィールド値を出力しないように変更（クエリーループ経由での値の漏えいを防止）
+* 開発依存パッケージ（PHPCS 関連・npm）を既知の脆弱性の修正版に更新
 
 = 0.4.0 =
 * 新機能: コアのButtonsブロックと同様に、ブロックツールバーからボタン全体の配置（左寄せ・中央寄せ・右寄せ）を設定できるように対応
