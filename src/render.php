@@ -41,6 +41,16 @@ if ( is_protected_meta( $meta_key, 'post' ) ) {
 	return;
 }
 
+// パスワード保護された投稿（パスワード未入力）や、閲覧者が読めない投稿のメタ値は出力しない.
+// クエリーループ経由では本文が保護されていても投稿テンプレート内のブロックは描画されるため、
+// コアの post-meta ブロックバインディングと同様にここで閲覧可否を確認する.
+if ( post_password_required( $target_post_id ) ) {
+	return;
+}
+if ( ! is_post_publicly_viewable( $target_post_id ) && ! current_user_can( 'read_post', $target_post_id ) ) {
+	return;
+}
+
 $meta_value = get_post_meta( $target_post_id, $meta_key, true );
 
 if ( ! is_string( $meta_value ) || '' === $meta_value ) {

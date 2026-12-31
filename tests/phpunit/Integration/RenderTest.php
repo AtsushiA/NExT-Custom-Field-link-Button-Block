@@ -180,6 +180,57 @@ class RenderTest extends WP_UnitTestCase {
 	}
 
 	/**
+	 * クエリーループ等で対象投稿がパスワード保護されている場合、メタ値が出力されないことを確認する.
+	 *
+	 * @return void
+	 */
+	public function test_render_outputs_nothing_for_password_protected_post(): void {
+		$current_post_id   = self::factory()->post->create();
+		$protected_post_id = self::factory()->post->create( array( 'post_password' => 'secret' ) );
+		update_post_meta( $protected_post_id, 'test_link_url', 'https://example.com/protected' );
+		$this->go_to( get_permalink( $current_post_id ) );
+
+		$block = new \WP_Block(
+			array(
+				'blockName'    => 'next/custom-field-link-button-block',
+				'attrs'        => array( 'metaKey' => 'test_link_url' ),
+				'innerBlocks'  => array(),
+				'innerHTML'    => '',
+				'innerContent' => array(),
+			),
+			array( 'postId' => $protected_post_id )
+		);
+
+		$this->assertStringNotContainsString( 'example.com/protected', $block->render() );
+	}
+
+	/**
+	 * 閲覧者が読めない非公開投稿の場合、メタ値が出力されないことを確認する.
+	 *
+	 * @return void
+	 */
+	public function test_render_outputs_nothing_for_unreadable_post(): void {
+		$current_post_id = self::factory()->post->create();
+		$draft_post_id   = self::factory()->post->create( array( 'post_status' => 'draft' ) );
+		update_post_meta( $draft_post_id, 'test_link_url', 'https://example.com/draft' );
+		wp_set_current_user( 0 );
+		$this->go_to( get_permalink( $current_post_id ) );
+
+		$block = new \WP_Block(
+			array(
+				'blockName'    => 'next/custom-field-link-button-block',
+				'attrs'        => array( 'metaKey' => 'test_link_url' ),
+				'innerBlocks'  => array(),
+				'innerHTML'    => '',
+				'innerContent' => array(),
+			),
+			array( 'postId' => $draft_post_id )
+		);
+
+		$this->assertStringNotContainsString( 'example.com/draft', $block->render() );
+	}
+
+	/**
 	 * metaKey / label に文字列以外の値が渡されても致命的エラーにならないことを確認する.
 	 *
 	 * @return void

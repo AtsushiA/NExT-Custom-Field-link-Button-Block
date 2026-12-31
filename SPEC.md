@@ -72,6 +72,7 @@
 ### セキュリティ
 
 - **保護対象メタキーの除外**: `metaKey` が `is_protected_meta( $meta_key, 'post' )` で保護対象（`_` 始まり等）と判定される場合、フロントエンドには何も出力しない。他プラグイン・コアが内部利用するメタ値を、ブロック経由で意図せず一般公開してしまうことを防ぐための安全策。
+- **対象投稿の閲覧可否の確認**: 対象投稿が `post_password_required()` でパスワード未入力と判定される場合、または `is_post_publicly_viewable()` が偽かつ閲覧者に `read_post` 権限がない場合は何も出力しない。クエリーループの投稿テンプレートでは、本文がパスワード保護されていてもテンプレート内のブロックは描画されるため、保護された投稿のメタ値が漏れることを防ぐ（コアの post-meta ブロックバインディングと同等の確認）。
 - **サニタイズ／エスケープ**: `metaKey` は `sanitize_text_field()`、`width` は `absint()` で入力時に正規化。出力時は `href` を `esc_url()`、ラベルを `esc_html()`（ブロック側で装飾書式を許可していないため `wp_kses_post()` ではなく `esc_html()` を採用）、その他の属性値を `esc_attr()` で escape する。`get_block_wrapper_attributes()` の戻り値は WP core 側でエスケープ済みのためそのまま出力する。
 - **型安全性**: `metaKey` / `label` はブロック属性が想定通り文字列であることを `is_string()` で確認してから使用する（`post_content` を直接改変するなど非標準経路で非文字列値が渡されても致命的エラーにしないため）。`get_post_meta()` の戻り値も `is_string()` で確認してから使用する。
 - **CSRF/権限**: 本プラグインは独自の書き込みエンドポイント（REST・AJAX・フォーム送信）を持たない。属性の保存はブロックエディタ標準の投稿保存フロー（WordPress core の REST API による nonce・capability チェック）に委ねており、追加の nonce/capability チェックは不要。
