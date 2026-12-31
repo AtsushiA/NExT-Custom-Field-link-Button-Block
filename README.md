@@ -9,7 +9,7 @@
 | Contributors | NExT-Season |
 | Tags | block, button, custom field, link, meta |
 | Tested up to | 6.8 |
-| Stable tag | 0.4.1 |
+| Stable tag | 0.4.2 |
 | License | GPLv2 or later |
 
 ## Description
@@ -143,6 +143,10 @@ NExT-Custom-Field-link-button-Block/
 詳細な仕様・設計判断は [SPEC.md](SPEC.md) を参照してください。
 
 ## Changelog
+
+### 0.4.2
+
+- CI: WordPress 最新版を API で取得してテストするよう変更
 
 ### 0.4.1
 
